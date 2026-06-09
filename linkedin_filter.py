@@ -14,27 +14,47 @@ WATCHLIST = [
 
 LEVEL_KEYWORDS = ["intern", "internship", "working student", "trainee", "traineeship"]
 
-# Your exact targeted priority matrix keywords
+# The exact core target keywords from your examples
 HIGH_PRIORITY_KEYWORDS = [
     "data science", "machine learning", "ml", "quantitative", "deep learning", 
     "python", "sql", "llm", "rag", "ai agents", "credit risk", "model risk", 
-    "validation", "pd", "lgd", "ead", "econometrics", "statistics"
+    "validation", "pd", "lgd", "ead", "econometrics", "statistics", "risk modeler"
 ]
 
-def evaluate_job_with_description(title, company, text_blob):
+def get_full_description(job_id):
+    """Safely fetches the full public description text for a specific job ID."""
+    url = f"https://www.linkedin.com/jobs-guest/api/v1/jobs/{job_id}"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
+    try:
+        res = requests.get(url, headers=headers, timeout=10)
+        if res.status_code == 200:
+            soup = BeautifulSoup(res.text, "html.parser")
+            # Find the main text body section of the public job layout
+            desc_tag = soup.find("div", class_="description__text") or soup.find("section", class_="show-more-less-html")
+            if desc_tag:
+                return desc_tag.get_text(" ", strip=True)
+    except Exception:
+        pass
+    return ""
+
+def evaluate_job_with_description(title, company, full_desc):
     title_lower = title.lower()
     company_lower = company.lower()
-    content_lower = text_blob.lower()
+    desc_lower = full_desc.lower()
     
     # STEP 1: CHECK POSITION LEVEL (MANDATORY FILTER)
     if not any(level in title_lower for level in LEVEL_KEYWORDS):
         return "IGNORE", 0
         
-    # Count specific target keyword frequencies in title and snippet data
+    # Count specific target keyword frequencies across BOTH title and the full description text
     match_count = 0
+    matched_words = []
     for kw in HIGH_PRIORITY_KEYWORDS:
-        if kw in title_lower or kw in content_lower:
+        if kw in title_lower or kw in desc_lower:
             match_count += 1
+            matched_words.append(kw)
 
     is_watchlist = any(c in company_lower for c in WATCHLIST)
     
@@ -44,7 +64,7 @@ def evaluate_job_with_description(title, company, text_blob):
             return f"NOTIFY [HIGH PRIORITY - WATCHLIST MATCH]", match_count
         return "NOTIFY [WATCHLIST MATCH]", match_count
     
-    if match_count >= 3:
+    if match_count >= 4:
         return f"NOTIFY [HIGH PRIORITY MATCH]", match_count
     elif match_count > 0:
         return f"NOTIFY [MEDIUM PRIORITY MATCH]", match_count
@@ -52,9 +72,7 @@ def evaluate_job_with_description(title, company, text_blob):
     return "IGNORE", 0
 
 def fetch_linkedin_unblocked_jobs():
-    # The active public unblocked route for the Netherlands endpoint
     url = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=internship&location=Netherlands&f_TPR=r86400&start=0"
-    
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Accept-Language": "en-US,en;q=0.9"
@@ -78,21 +96,29 @@ def fetch_linkedin_unblocked_jobs():
             company_tag = card.find("h4", class_="base-search-card__subtitle")
             link_tag = card.find("a", class_="base-card__full-link")
             
-            # Scrapes text inside the card containing context about the job
-            card_text_blob = card.get_text(" ", strip=True)
-            
             if title_tag and company_tag and link_tag:
                 title = title_tag.text.strip()
                 company = company_tag.text.strip()
                 link = link_tag["href"].split("?")[0]
                 
-                decision, score = evaluate_job_with_description(title, company, card_text_blob)
+                # Extract the unique LinkedIn Job ID from the link string
+                # Example: linkedin.com/jobs/view/data-intern-at-company-4123456789 -> 4123456789
+                job_id = link.split("-")[-1] if "-" in link else link.split("/")[-1]
+                job_id = job_id.split("?")[0]
                 
-                # STEP 4: CLEAN OUTPUT LOGGING
+                # Fetch the full text description body for this job
+                full_desc = get_full_description(job_id)
+                
+                decision, score = evaluate_job_with_description(title, company, full_desc)
+                
+                # STEP 4: CLEAN OUTPUT LOGGING WITH DETAILED TRACKING
                 print(f"[DECISION: {decision}]")
                 print(f"[TITLE: {title}]")
                 print(f"[COMPANY: {company}]")
-                print(f"[MATCH TRACKER: {score} Keywords Found]\n---")
+                print(f"[MATCH TRACKER: {score} Keywords Found]")
+                if score > 0 and full_desc:
+                    print(f"[PREVIEW: {full_desc[:120]}...]")
+                print("---")
                 
                 if "NOTIFY" in decision:
                     send_alert(title, company, link, decision, score)
