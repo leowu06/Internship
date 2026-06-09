@@ -1,6 +1,6 @@
 import os
 import requests
-import xml.etree.ElementTree as ET
+from bs4 import BeautifulSoup
 
 # Setup variables from environment
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
@@ -14,86 +14,93 @@ WATCHLIST = [
 
 LEVEL_KEYWORDS = ["intern", "internship", "working student", "trainee", "traineeship"]
 
-# Your updated prioritised keywords list
+# The core target keywords from your examples
 HIGH_PRIORITY_KEYWORDS = [
     "data science", "machine learning", "ml", "quantitative", "deep learning", 
-    "python", "credit risk", "model risk", "risk", "data",
+    "python", "sql", "llm", "rag", "ai agents", "credit risk", "model risk", 
     "validation", "pd", "lgd", "ead", "econometrics", "statistics"
 ]
 
-def evaluate_job_with_description(title, company, description):
+def evaluate_job_with_description(title, company, summary_text):
     title_lower = title.lower()
     company_lower = company.lower()
-    desc_lower = description.lower()
+    summary_lower = summary_text.lower()
     
     # STEP 1: CHECK POSITION LEVEL (MANDATORY)
     if not any(level in title_lower for level in LEVEL_KEYWORDS):
         return "IGNORE", 0
         
-    # Count keyword matches across title AND description to establish priority rank
+    # Count keyword matches across title AND summary text
     match_count = 0
+    matched_words = []
     for kw in HIGH_PRIORITY_KEYWORDS:
-        if kw in title_lower or kw in desc_lower:
+        if kw in title_lower or kw in summary_lower:
             match_count += 1
+            matched_words.append(kw)
 
-    # STEP 2 & 3: DECISION LOGIC MATRIX WITH PRIORITY SCORING
+    # Check if the company is on your watchlist
     is_watchlist = any(c in company_lower for c in WATCHLIST)
     
+    # STEP 2 & 3: DECISION LOGIC MATRIX WITH PRIORITY SCORING
     if is_watchlist:
-        if match_count >= 4:
-            return "NOTIFY [HIGH PRIORITY - WATCHLIST MATCH]", match_count
+        if match_count >= 3:
+            return f"NOTIFY [HIGH PRIORITY - WATCHLIST + {match_count} KEYWORDS]", match_count
         return "NOTIFY [WATCHLIST MATCH]", match_count
     
-    if match_count >= 4:
-        return "NOTIFY [HIGH PRIORITY MATCH]", match_count
+    if match_count >= 3:
+        return f"NOTIFY [HIGH PRIORITY - {match_count} KEYWORDS]", match_count
     elif match_count > 0:
-        return "NOTIFY [MEDIUM PRIORITY MATCH]", match_count
+        return f"NOTIFY [MEDIUM PRIORITY - {match_count} KEYWORDS]", match_count
         
     return "IGNORE", 0
 
-def fetch_linkedin_rss_with_descriptions():
-    rss_url = "https://nl.linkedin.com/jobs/rss?keywords=internship&location=Netherlands&f_TPR=r86400"
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+def fetch_linkedin_guest_jobs():
+    # Targets live Netherlands internship listings posted in the past 24h
+    url = "https://www.linkedin.com/jobs-guest/api/v1/search?keywords=internship&location=Netherlands&f_TPR=r86400"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    }
     
     try:
-        response = requests.get(rss_url, headers=headers)
+        response = requests.get(url, headers=headers)
         if response.status_code != 200:
-            print(f"Feed check skipped temporary throttling (Status: {response.status_code})")
+            print(f"Bypassing check window (Status Code: {response.status_code})")
             return
             
-        root = ET.fromstring(response.content)
-        channel = root.find("channel")
-        items = channel.findall("item") if channel is not None else []
+        soup = BeautifulSoup(response.text, "html.parser")
+        job_cards = soup.find_all("div", class_="base-search-card") or soup.find_all("li")
         
-        if not items:
-            print("No new jobs listed in this specific time window.")
+        if not job_cards:
+            print("No jobs visible in this batch window.")
             return
 
-        for item in items:
-            raw_title = item.find("title").text if item.find("title") is not None else ""
-            link = item.find("link").text if item.find("link") is not None else ""
+        for card in job_cards:
+            title_tag = card.find("h3", class_="base-search-card__title") or card.find("h3")
+            company_tag = card.find("h4", class_="base-search-card__subtitle") or card.find("h4")
+            link_tag = card.find("a", class_="base-card__full-link") or card.find("a")
             
-            # The RSS feed includes a short summary description inside the <description> tag!
-            description = item.find("description").text if item.find("description") is not None else ""
+            # Extracts metadata snippets from the card layout if full description text is blocked
+            meta_text = card.get_text(" ", strip=True) 
             
-            if " at " in raw_title:
-                title, company = raw_title.rsplit(" at ", 1)
-            else:
-                title = raw_title
-                company = "Unknown Company"
+            if title_tag and company_tag and link_tag:
+                title = title_tag.text.strip()
+                company = company_tag.text.strip()
+                link = link_tag["href"].split("?")[0] if "href" in link_tag.attrs else ""
                 
-            decision, score = evaluate_job_with_description(title, company, description)
-            
-            # STEP 4: OUTPUT FORMATTING WITH DESCRIPTION METRICS
-            print(f"[DECISION: {decision}]")
-            print(f"[TITLE: {title.strip()}]")
-            print(f"[COMPANY: {company.strip()}]")
-            print(f"[KEYWORD SCORE: {score} Matches]")
-            print(f"[SUMMARY: {description[:120].strip()}...]\n---")
-            
-            if "NOTIFY" in decision:
-                send_alert(title.strip(), company.strip(), link, decision, score)
+                if not link or "jobs" not in link:
+                    continue
+                    
+                decision, score = evaluate_job_with_description(title, company, meta_text)
                 
+                # STEP 4: OUTPUT FORMATTING
+                print(f"[DECISION: {decision}]")
+                print(f"[TITLE: {title}]")
+                print(f"[COMPANY: {company}]")
+                print(f"[MATCH SCORE: {score} Keywords Found]\n---")
+                
+                if "NOTIFY" in decision:
+                    send_alert(title, company, link, decision, score)
+                    
     except Exception as e:
         print(f"Error accessing feed layout: {e}")
 
@@ -110,4 +117,4 @@ def send_alert(title, company, link, decision, score):
     requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
 
 if __name__ == "__main__":
-    fetch_linkedin_rss_with_descriptions()
+    fetch_linkedin_guest_jobs()
