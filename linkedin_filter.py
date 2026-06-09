@@ -14,51 +14,50 @@ WATCHLIST = [
 
 LEVEL_KEYWORDS = ["intern", "internship", "working student", "trainee", "traineeship"]
 
-# The core target keywords from your examples
+# Your exact targeted priority matrix keywords
 HIGH_PRIORITY_KEYWORDS = [
     "data science", "machine learning", "ml", "quantitative", "deep learning", 
     "python", "sql", "llm", "rag", "ai agents", "credit risk", "model risk", 
     "validation", "pd", "lgd", "ead", "econometrics", "statistics"
 ]
 
-def evaluate_job_with_description(title, company, summary_text):
+def evaluate_job_with_description(title, company, text_blob):
     title_lower = title.lower()
     company_lower = company.lower()
-    summary_lower = summary_text.lower()
+    content_lower = text_blob.lower()
     
-    # STEP 1: CHECK POSITION LEVEL (MANDATORY)
+    # STEP 1: CHECK POSITION LEVEL (MANDATORY FILTER)
     if not any(level in title_lower for level in LEVEL_KEYWORDS):
         return "IGNORE", 0
         
-    # Count keyword matches across title AND summary text
+    # Count specific target keyword frequencies in title and snippet data
     match_count = 0
-    matched_words = []
     for kw in HIGH_PRIORITY_KEYWORDS:
-        if kw in title_lower or kw in summary_lower:
+        if kw in title_lower or kw in content_lower:
             match_count += 1
-            matched_words.append(kw)
 
-    # Check if the company is on your watchlist
     is_watchlist = any(c in company_lower for c in WATCHLIST)
     
-    # STEP 2 & 3: DECISION LOGIC MATRIX WITH PRIORITY SCORING
+    # STEP 2 & 3: DECISION MATRIX PRIORITY SYSTEM
     if is_watchlist:
         if match_count >= 3:
-            return f"NOTIFY [HIGH PRIORITY - WATCHLIST + {match_count} KEYWORDS]", match_count
+            return f"NOTIFY [HIGH PRIORITY - WATCHLIST MATCH]", match_count
         return "NOTIFY [WATCHLIST MATCH]", match_count
     
     if match_count >= 3:
-        return f"NOTIFY [HIGH PRIORITY - {match_count} KEYWORDS]", match_count
+        return f"NOTIFY [HIGH PRIORITY MATCH]", match_count
     elif match_count > 0:
-        return f"NOTIFY [MEDIUM PRIORITY - {match_count} KEYWORDS]", match_count
+        return f"NOTIFY [MEDIUM PRIORITY MATCH]", match_count
         
     return "IGNORE", 0
 
-def fetch_linkedin_guest_jobs():
-    # Targets live Netherlands internship listings posted in the past 24h
-    url = "https://www.linkedin.com/jobs-guest/api/v1/search?keywords=internship&location=Netherlands&f_TPR=r86400"
+def fetch_linkedin_unblocked_jobs():
+    # The active public unblocked route for the Netherlands endpoint
+    url = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=internship&location=Netherlands&f_TPR=r86400&start=0"
+    
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9"
     }
     
     try:
@@ -68,47 +67,44 @@ def fetch_linkedin_guest_jobs():
             return
             
         soup = BeautifulSoup(response.text, "html.parser")
-        job_cards = soup.find_all("div", class_="base-search-card") or soup.find_all("li")
+        job_cards = soup.find_all("li")
         
         if not job_cards:
-            print("No jobs visible in this batch window.")
+            print("No new jobs parsed in this specific sweep iteration.")
             return
 
         for card in job_cards:
-            title_tag = card.find("h3", class_="base-search-card__title") or card.find("h3")
-            company_tag = card.find("h4", class_="base-search-card__subtitle") or card.find("h4")
-            link_tag = card.find("a", class_="base-card__full-link") or card.find("a")
+            title_tag = card.find("h3", class_="base-search-card__title")
+            company_tag = card.find("h4", class_="base-search-card__subtitle")
+            link_tag = card.find("a", class_="base-card__full-link")
             
-            # Extracts metadata snippets from the card layout if full description text is blocked
-            meta_text = card.get_text(" ", strip=True) 
+            # Scrapes text inside the card containing context about the job
+            card_text_blob = card.get_text(" ", strip=True)
             
             if title_tag and company_tag and link_tag:
                 title = title_tag.text.strip()
                 company = company_tag.text.strip()
-                link = link_tag["href"].split("?")[0] if "href" in link_tag.attrs else ""
+                link = link_tag["href"].split("?")[0]
                 
-                if not link or "jobs" not in link:
-                    continue
-                    
-                decision, score = evaluate_job_with_description(title, company, meta_text)
+                decision, score = evaluate_job_with_description(title, company, card_text_blob)
                 
-                # STEP 4: OUTPUT FORMATTING
+                # STEP 4: CLEAN OUTPUT LOGGING
                 print(f"[DECISION: {decision}]")
                 print(f"[TITLE: {title}]")
                 print(f"[COMPANY: {company}]")
-                print(f"[MATCH SCORE: {score} Keywords Found]\n---")
+                print(f"[MATCH TRACKER: {score} Keywords Found]\n---")
                 
                 if "NOTIFY" in decision:
                     send_alert(title, company, link, decision, score)
                     
     except Exception as e:
-        print(f"Error accessing feed layout: {e}")
+        print(f"Error executing collection workflow: {e}")
 
 def send_alert(title, company, link, decision, score):
     msg = (
         f"🚨 *Match Found!*\n"
         f"⚡ *Status:* `{decision}`\n"
-        f"🎯 *Score:* `{score} Core Keywords Found`\n\n"
+        f"🎯 *Score:* `{score} Target Keywords Found`\n\n"
         f"💼 *Title:* {title}\n"
         f"🏢 *Company:* {company}\n"
         f"🔗 [View Position]({link})"
@@ -117,4 +113,4 @@ def send_alert(title, company, link, decision, score):
     requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
 
 if __name__ == "__main__":
-    fetch_linkedin_guest_jobs()
+    fetch_linkedin_unblocked_jobs()
