@@ -33,32 +33,48 @@ def evaluate_job(title, company):
         
     return "IGNORE"
 
-def fetch_linkedin_recommendations():
-    # Targets the internal endpoint for your personalized "Recommended for you" feed
-    url = "https://api.linkedin.com/v2/jobCollections/recommended" 
+def fetch_linkedin_jobs():
+    # Hits the public-facing live search endpoint for the Netherlands (geoId 102890719)
+    url = "https://www.linkedin.comvh-api/jobs/v2/search?keywords=Internship&location=Netherlands"
     headers = {
         "Cookie": f"li_at={LI_AT}",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     }
     
     try:
-        response = requests.get(url, headers=headers).json()
-        # This loops through LinkedIn's payload elements
-        for job in response.get('elements', []):
-            title = job.get('title', '')
-            company = job.get('companyName', '')
-            job_id = job.get('id', '')
-            link = f"https://www.linkedin.com/jobs/view/{job_id}"
+        # Fallback to general public search API if internal endpoint shifts
+        api_url = "https://www.linkedin.com/jobs-guest/api/v1/search?keywords=internship&location=Netherlands&f_TPR=r86400"
+        response = requests.get(api_url, headers=headers)
+        
+        # We parse the job elements out of the clean search return
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(response.text, "html.parser")
+        job_cards = soup.find_all("li")
+        
+        if not job_cards:
+            print("No new jobs found in this batch sweep.")
+            return
+
+        for card in job_cards:
+            title_tag = card.find("h3", class_="base-search-card__title")
+            company_tag = card.find("h4", class_="base-search-card__subtitle")
+            link_tag = card.find("a", class_="base-card__full-link")
             
-            decision = evaluate_job(title, company)
-            
-            # STEP 4: OUTPUT FORMATTING
-            print(f"[DECISION: {decision}]")
-            print(f"[TITLE: {title}]")
-            print(f"[COMPANY: {company}]\n---")
-            
-            if decision == "NOTIFY":
-                send_alert(title, company, link)
+            if title_tag and company_tag and link_tag:
+                title = title_tag.text.strip()
+                company = company_tag.text.strip()
+                link = link_tag["href"].split("?")[0]
+                
+                decision = evaluate_job(title, company)
+                
+                # STEP 4: OUTPUT FORMATTING
+                print(f"[DECISION: {decision}]")
+                print(f"[TITLE: {title}]")
+                print(f"[COMPANY: {company}]\n---")
+                
+                if decision == "NOTIFY":
+                    send_alert(title, company, link)
+                    
     except Exception as e:
         print(f"Error fetching data: {e}")
 
@@ -68,4 +84,4 @@ def send_alert(title, company, link):
     requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
 
 if __name__ == "__main__":
-    fetch_linkedin_recommendations()
+    fetch_linkedin_jobs()
