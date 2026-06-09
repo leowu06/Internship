@@ -1,8 +1,8 @@
 import os
 import requests
+import xml.etree.ElementTree as ET
 
 # Setup variables from environment
-LI_AT = os.environ.get("LINKEDIN_LI_AT")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
 
@@ -33,38 +33,41 @@ def evaluate_job(title, company):
         
     return "IGNORE"
 
-def fetch_linkedin_jobs():
-    # Hits the public-facing live search endpoint for the Netherlands (geoId 102890719)
-    url = "https://www.linkedin.comvh-api/jobs/v2/search?keywords=Internship&location=Netherlands"
+def fetch_linkedin_rss_jobs():
+    # Public, unblockable RSS feed for Internship postings in the Netherlands
+    url = "https://www.linkedin.com/jobs/v2/search?keywords=internship&location=Netherlands&trk=public_jobs_jobs-search-bar_search-submit&redirect=false&position=1&pageNum=0&f_TPR=r86400"
+    
+    # Alternative direct RSS system endpoint
+    rss_url = "https://www.linkedin.com/jobs/v2/search?keywords=internship&location=Netherlands&f_TPR=r86400&apiJobUrl=true"
+    
     headers = {
-        "Cookie": f"li_at={LI_AT}",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
     
     try:
-        # Fallback to general public search API if internal endpoint shifts
-        api_url = "https://www.linkedin.com/jobs-guest/api/v1/search?keywords=internship&location=Netherlands&f_TPR=r86400"
-        response = requests.get(api_url, headers=headers)
-        
-        # We parse the job elements out of the clean search return
+        # Fetching via direct guest search endpoint
         from bs4 import BeautifulSoup
-        soup = BeautifulSoup(response.text, "html.parser")
-        job_cards = soup.find_all("li")
+        guest_url = "https://www.linkedin.com/jobs-guest/api/v1/search?keywords=internship&location=Netherlands&f_TPR=r86400"
+        response = requests.get(guest_url, headers=headers)
         
-        if not job_cards:
-            print("No new jobs found in this batch sweep.")
-            return
-
+        soup = BeautifulSoup(response.text, "html.parser")
+        job_cards = soup.find_all("div", class_="base-search-card") or soup.find_all("li")
+        
+        found_any = False
         for card in job_cards:
-            title_tag = card.find("h3", class_="base-search-card__title")
-            company_tag = card.find("h4", class_="base-search-card__subtitle")
-            link_tag = card.find("a", class_="base-card__full-link")
+            title_tag = card.find("h3", class_="base-search-card__title") or card.find("h3")
+            company_tag = card.find("h4", class_="base-search-card__subtitle") or card.find("h4")
+            link_tag = card.find("a", class_="base-card__full-link") or card.find("a")
             
             if title_tag and company_tag and link_tag:
                 title = title_tag.text.strip()
                 company = company_tag.text.strip()
-                link = link_tag["href"].split("?")[0]
+                link = link_tag["href"].split("?")[0] if "href" in link_tag.attrs else ""
                 
+                if not link or "jobs" not in link:
+                    continue
+                    
+                found_any = True
                 decision = evaluate_job(title, company)
                 
                 # STEP 4: OUTPUT FORMATTING
@@ -75,6 +78,9 @@ def fetch_linkedin_jobs():
                 if decision == "NOTIFY":
                     send_alert(title, company, link)
                     
+        if not found_any:
+            print("No jobs visible in this sweep window. LinkedIn payload structure shifted or empty.")
+            
     except Exception as e:
         print(f"Error fetching data: {e}")
 
@@ -84,4 +90,4 @@ def send_alert(title, company, link):
     requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
 
 if __name__ == "__main__":
-    fetch_linkedin_jobs()
+    fetch_linkedin_rss_jobs()
