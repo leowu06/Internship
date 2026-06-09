@@ -2,8 +2,8 @@ name: Hourly Job Filter
 
 on:
   schedule:
-    # Runs every 3 hours at 5 minutes past the hour, from 07:05 UTC to 19:05 UTC
-    # Local Netherlands Time: 09:05, 12:05, 15:05, 18:05, 21:05
+    # Triggers every 3 hours at 5 minutes past the hour, from 07:05 UTC to 19:05 UTC
+    # Local Netherlands Times: 09:05, 12:05, 15:05, 18:05, 21:05
     - cron: '5 7-19/3 * * *'
   workflow_dispatch:
 
