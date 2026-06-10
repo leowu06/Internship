@@ -106,19 +106,22 @@ def is_within_time_delta(time_string, max_hours):
     return False
 
 def pull_batch_window(time_parameter, max_hours_filter=None):
-    """Hits the scrolling guest endpoint to collect jobs for specified parameters."""
-    url = f"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=internship&location=Netherlands&f_TPR={time_parameter}&start=0"
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept-Language": "en-US,en"}
     job_list = []
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept-Language": "en-US,en"}
     
-    try:
-        res = requests.get(url, headers=headers)
-        if res.status_code != 200:
-            return job_list
-        soup = BeautifulSoup(res.text, "html.parser")
-        cards = soup.find_all("li")
-        
+    for start in range(0, 200, 25):  # paginate through 8 pages
+        url = f"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=internship&location=Netherlands&f_TPR={time_parameter}&start={start}"
+        try:
+            res = requests.get(url, headers=headers)
+            if res.status_code != 200:
+                break
+            soup = BeautifulSoup(res.text, "html.parser")
+            cards = soup.find_all("li")
+            if not cards:
+                break  # no more results
+            
         for card in cards:
+                # ... rest of your card parsing unchanged
             title_tag = card.find("h3", class_="base-search-card__title")
             company_tag = card.find("h4", class_="base-search-card__subtitle")
             link_tag = card.find("a", class_="base-card__full-link")
