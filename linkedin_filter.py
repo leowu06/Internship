@@ -172,6 +172,7 @@ def run_job_pipeline():
     for job in fresh_listings:
         full_desc = get_full_description(job["id"])
         judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
+        response = send_telegram_alert(job["title"], job["company"], job["link"], judgment, score, keywords) #delte this !
 
         if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH", "📋 LOW MATCH"]:
             #title_match = any(kw in job["title"].lower() for kw in (TOP_PRIORITY + HIGH_PRIORITY + MEDIUM_PRIORITY + LOW_PRIORITY))
@@ -180,7 +181,7 @@ def run_job_pipeline():
             print(f"[{judgment}] {job['title']} at {job['company']} (Score: {score})")
             response = send_telegram_alert(job["title"], job["company"], job["link"], judgment, score, keywords)
             print(f"Telegram alert response: {response.status_code}")
-
+        
     # WEEKLY TOP 5 DIGEST — uses same all_listings, no extra HTTP call
     if is_morning_run:
         print("Compiling weekly top 5 digest...")
