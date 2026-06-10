@@ -149,7 +149,8 @@ def send_telegram_alert(title, company, link, judgment, score, keywords):
         f"🔗 [Apply Here]({link})"
     )
     tg_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
+    response = requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
+    print(f"Telegram alert response: {response.status_code} | {response.text}")
 
 
 def run_job_pipeline():
@@ -202,9 +203,10 @@ def run_job_pipeline():
             if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH", "📋 LOW MATCH"]:
                 scored_weekly.append((score, job, keywords))
     
-        scored_weekly.sort(key=lambda x: x[0], reverse=True)
-        top_5 = scored_weekly[:5]
-        print(f"Weekly scored pool: {len(scored_weekly)} jobs. Sending top {len(top_5)}.")
+        tg_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+        response = requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": digest_msg, "parse_mode": "Markdown", "disable_web_page_preview": True})
+        print(f"Telegram digest response: {response.status_code} | {response.text}")
+    
 
 
 if __name__ == "__main__":
