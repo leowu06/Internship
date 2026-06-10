@@ -3,6 +3,7 @@ import requests
 from bs4 import BeautifulSoup
 import re
 from datetime import datetime
+import time
 
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID")
@@ -129,6 +130,8 @@ def pull_batch_window(time_parameter, max_hours_filter=None):
         except Exception as e:
             print(f"Extraction exception at start={start}: {e}")
             break
+        
+        time.sleep(2)  # pause between pages
 
     print(f"Total listings fetched: {len(job_list)}")
     return job_list
@@ -170,7 +173,10 @@ def run_job_pipeline():
             print(f"[{judgment}] {job['title']} at {job['company']} (Score: {score})")
             send_telegram_alert(job["title"], job["company"], job["link"], judgment, score, keywords)
 
+    # WEEKLY TOP 5 DIGEST — morning run only
     if is_morning_run:
+        print("Waiting before weekly fetch to avoid rate limit...")
+        time.sleep(10)  # 10 second pause
         print("Compiling weekly top 5 digest...")
         weekly_listings = pull_batch_window(time_parameter="r604800")
         
