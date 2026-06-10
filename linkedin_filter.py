@@ -149,8 +149,7 @@ def send_telegram_alert(title, company, link, judgment, score, keywords):
         f"🔗 [Apply Here]({link})"
     )
     tg_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    response = requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
-    print(f"Telegram alert response: {response.status_code} | {response.text}")
+    return requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"})
 
 
 def run_job_pipeline():
@@ -160,8 +159,15 @@ def run_job_pipeline():
     lookback_hours = 12 if is_morning_run else 3
     print(f"Pipeline fired. UTC hour: {current_utc_hour} | Morning run: {is_morning_run} | Lookback: {lookback_hours}h")
 
-    # FRESH LISTINGS — hourly alert scan
-    fresh_listings = pull_batch_window(time_parameter="r86400", max_hours_filter=lookback_hours)
+    # FETCH ONCE — reuse for both fresh alerts and weekly digest
+    all_listings = pull_batch_window(time_parameter="r86400")
+
+    # FRESH ALERTS — filter by time in memory, no second HTTP call
+    fresh_listings = [
+        job for job in all_listings
+        if is_within_time_delta(job["posted"], lookback_hours)
+    ]
+    print(f"Fresh listings after time filter: {len(fresh_listings)}")
 
     for job in fresh_listings:
         full_desc = get_full_description(job["id"])
@@ -172,17 +178,16 @@ def run_job_pipeline():
             if not title_match and len(keywords) < 2:
                 continue
             print(f"[{judgment}] {job['title']} at {job['company']} (Score: {score})")
-            send_telegram_alert(job["title"], job["company"], job["link"], judgment, score, keywords)
-# WEEKLY TOP 5 DIGEST — morning run only
+            response = send_telegram_alert(job["title"], job["company"], job["link"], judgment, score, keywords)
+            print(f"Telegram alert response: {response.status_code}")
+
+    # WEEKLY TOP 5 DIGEST — uses same all_listings, no extra HTTP call
     if is_morning_run:
-        print("Waiting before weekly fetch to avoid rate limit...")
-        time.sleep(30)
         print("Compiling weekly top 5 digest...")
-        weekly_listings = pull_batch_window(time_parameter="r604800")
 
         # STEP 1: title-only pre-filter
         title_filtered = []
-        for job in weekly_listings:
+        for job in all_listings:
             title_lower = job["title"].lower()
             if not any(level in title_lower for level in LEVEL_KEYWORDS):
                 continue
@@ -190,7 +195,7 @@ def run_job_pipeline():
             if any(kw in title_lower for kw in all_keywords):
                 title_filtered.append(job)
 
-        print(f"Title pre-filter: {len(weekly_listings)} → {len(title_filtered)} jobs")
+        print(f"Title pre-filter: {len(all_listings)} → {len(title_filtered)} jobs")
 
         # STEP 2: fetch descriptions only for title-filtered jobs
         scored_weekly = []
@@ -215,8 +220,6 @@ def run_job_pipeline():
             print(f"Telegram digest response: {response.status_code} | {response.text}")
         else:
             print("No jobs passed scoring for digest.")
-    
-
 
 if __name__ == "__main__":
     run_job_pipeline()
