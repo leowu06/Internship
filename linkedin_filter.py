@@ -174,10 +174,10 @@ def run_job_pipeline():
         scored_weekly = []
         
         # Keep an eye on performance: analyze up to the first 40 entries to avoid runner connection limits
-        for job in weekly_listings[:400]:
+        for job in weekly_listings:
             full_desc = get_full_description(job["id"])
             judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
-            if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH"]:
+            if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH", "📋 LOW MATCH"]:
                 scored_weekly.append((score, job, keywords))
                 
         # Sort descending by calculated index score numbers and slice the top 5
