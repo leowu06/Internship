@@ -90,6 +90,11 @@ def is_within_time_delta(time_string, max_hours):
         hours = re.findall(r'\d+', t_str)
         if hours:
             return int(hours[0]) <= max_hours
+    if "day" in t_str:
+        days = re.findall(r'\d+', t_str)
+        if days:
+            return int(days[0]) * 24 <= max_hours
+    # Days, weeks, months are outside 3-hour window anyway, so return False
     return False
 
 
