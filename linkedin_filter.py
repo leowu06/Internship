@@ -154,7 +154,7 @@ def send_telegram_alert(title, company, link, judgment, score, keywords):
 
 def run_job_pipeline():
     current_utc_hour = datetime.utcnow().hour
-    is_morning_run = True  # (current_utc_hour == 7)
+    is_morning_run = current_utc_hour == 7
 
     lookback_hours = 12 if is_morning_run else 3
     print(f"Pipeline fired. UTC hour: {current_utc_hour} | Morning run: {is_morning_run} | Lookback: {lookback_hours}h")
