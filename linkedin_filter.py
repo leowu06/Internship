@@ -176,6 +176,7 @@ def run_job_pipeline():
 
     for job in fresh_listings:
         full_desc = get_full_description(job["id"])
+        time.sleep(0.5)
         judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
 
 
