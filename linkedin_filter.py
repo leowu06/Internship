@@ -145,7 +145,7 @@ def run_job_pipeline():
     current_utc_hour = datetime.utcnow().hour
     
     # 07:05 UTC is 09:05 Netherlands Local Time
-    is_morning_run = (current_utc_hour == 7)
+    is_morning_run = True#(current_utc_hour == 7)
     
     # Define strict boundary tracking lookback windows
     lookback_hours = 12 if is_morning_run else 3
