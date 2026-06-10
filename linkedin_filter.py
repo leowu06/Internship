@@ -87,9 +87,9 @@ def score_job_logic(title, company, full_desc):
     # STEP 3: FINAL MATCH RANKING
     if score >= 80:
         return "🔥 HIGH MATCH", score, matched_words
-    elif score >= 50:
+    elif score >= 30:
         return "✅ MEDIUM MATCH", score, matched_words
-    elif score >= 20:
+    elif score >= 10:
         return "📋 LOW MATCH", score, matched_words
     
     return "REJECT", score, matched_words
@@ -174,7 +174,7 @@ def run_job_pipeline():
         scored_weekly = []
         
         # Keep an eye on performance: analyze up to the first 40 entries to avoid runner connection limits
-        for job in weekly_listings[:60]:
+        for job in weekly_listings[:400]:
             full_desc = get_full_description(job["id"])
             judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
             if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH"]:
