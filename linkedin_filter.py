@@ -167,45 +167,54 @@ def run_job_pipeline():
         full_desc = get_full_description(job["id"])
         judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
 
-        if judgment != "REJECT":
+        if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH"]:
             title_match = any(kw in job["title"].lower() for kw in (TOP_PRIORITY + HIGH_PRIORITY + MEDIUM_PRIORITY + LOW_PRIORITY))
             if not title_match and len(keywords) < 2:
                 continue
             print(f"[{judgment}] {job['title']} at {job['company']} (Score: {score})")
             send_telegram_alert(job["title"], job["company"], job["link"], judgment, score, keywords)
-
-    # WEEKLY TOP 5 DIGEST — morning run only
+# WEEKLY TOP 5 DIGEST — morning run only
     if is_morning_run:
         print("Waiting before weekly fetch to avoid rate limit...")
-        time.sleep(10)  # 10 second pause
+        time.sleep(30)
         print("Compiling weekly top 5 digest...")
         weekly_listings = pull_batch_window(time_parameter="r604800")
-        
-        # STEP 1: title-only pre-filter — no description fetches yet
+
+        # STEP 1: title-only pre-filter
         title_filtered = []
         for job in weekly_listings:
             title_lower = job["title"].lower()
-            # must have intern/trainee in title
             if not any(level in title_lower for level in LEVEL_KEYWORDS):
                 continue
-            # must have at least one relevant keyword in title
             all_keywords = TOP_PRIORITY + HIGH_PRIORITY + MEDIUM_PRIORITY + LOW_PRIORITY
             if any(kw in title_lower for kw in all_keywords):
                 title_filtered.append(job)
-        
+
         print(f"Title pre-filter: {len(weekly_listings)} → {len(title_filtered)} jobs")
-        
+
         # STEP 2: fetch descriptions only for title-filtered jobs
         scored_weekly = []
-        for job in title_filtered[:50]:  # cap at 50 after pre-filter
+        for job in title_filtered[:50]:
             full_desc = get_full_description(job["id"])
             judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
             if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH", "📋 LOW MATCH"]:
                 scored_weekly.append((score, job, keywords))
-    
-        tg_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-        response = requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": digest_msg, "parse_mode": "Markdown", "disable_web_page_preview": True})
-        print(f"Telegram digest response: {response.status_code} | {response.text}")
+
+        scored_weekly.sort(key=lambda x: x[0], reverse=True)
+        top_5 = scored_weekly[:5]
+        print(f"Weekly scored pool: {len(scored_weekly)} jobs. Sending top {len(top_5)}.")
+
+        if top_5:
+            digest_msg = "📊 *WEEKLY TOP 5 INTERNSHIPS*\n_Best matches from the past 7 days:_\n\n"
+            for rank, (score, job, keywords) in enumerate(top_5, 1):
+                kw_str = ", ".join(keywords) if keywords else "None"
+                digest_msg += f"{rank}️⃣ *{job['title']}*\n🏢 {job['company']}\n💯 Score: `{score}` | Tags: `{kw_str}`\n🔗 [Apply Here]({job['link']})\n\n"
+
+            tg_url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+            response = requests.post(tg_url, json={"chat_id": TELEGRAM_CHAT_ID, "text": digest_msg, "parse_mode": "Markdown", "disable_web_page_preview": True})
+            print(f"Telegram digest response: {response.status_code} | {response.text}")
+        else:
+            print("No jobs passed scoring for digest.")
     
 
 
