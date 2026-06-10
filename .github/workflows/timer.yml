@@ -1,7 +1,7 @@
 name: Hourly Job Filter
 on:
   schedule:
-    - cron: '- cron: '5 7-19/3 * * *'  
+    - cron: '5 7-19/3 * * *'  
   workflow_dispatch:
 jobs:
   run-filter:
