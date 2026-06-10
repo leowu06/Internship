@@ -174,9 +174,9 @@ def run_job_pipeline():
         judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
 
         if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH"]:
-            title_match = any(kw in job["title"].lower() for kw in (TOP_PRIORITY + HIGH_PRIORITY + MEDIUM_PRIORITY + LOW_PRIORITY))
-            if not title_match and len(keywords) < 2:
-                continue
+            #title_match = any(kw in job["title"].lower() for kw in (TOP_PRIORITY + HIGH_PRIORITY + MEDIUM_PRIORITY + LOW_PRIORITY))
+            #if not title_match and len(keywords) < 2:
+                #continue
             print(f"[{judgment}] {job['title']} at {job['company']} (Score: {score})")
             response = send_telegram_alert(job["title"], job["company"], job["link"], judgment, score, keywords)
             print(f"Telegram alert response: {response.status_code}")
