@@ -15,6 +15,18 @@ HIGH_PRIORITY = ["quantitative", "quant", "risk", "statistics", "econometrics"]
 MEDIUM_PRIORITY = ["analyst", "analytics", "validation", "ifrs 9", "credit risk", "market risk", "pandas", "numpy", "scikit-learn", "sql"]
 LOW_PRIORITY = ["trader", "trading", "finance", "financial"]
 
+def run_job_pipeline():
+    current_utc_hour = datetime.utcnow().hour
+    is_morning_run = (current_utc_hour == 7)
+    
+    # ADD THIS — confirms the run fired
+    send_telegram_alert(
+        "🤖 Pipeline fired", 
+        f"UTC hour: {current_utc_hour} | Morning run: {is_morning_run}",
+        "https://github.com/leowu06/Internship",
+        "INFO", 0, []
+    )
+
 def get_full_description(job_id):
     url = f"https://www.linkedin.com/jobs-guest/api/v1/jobs/{job_id}"
     headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
