@@ -173,7 +173,7 @@ def run_job_pipeline():
         full_desc = get_full_description(job["id"])
         judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
 
-        if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH"]:
+        if judgment in ["🔥 HIGH MATCH", "✅ MEDIUM MATCH", "📋 LOW MATCH"]:
             #title_match = any(kw in job["title"].lower() for kw in (TOP_PRIORITY + HIGH_PRIORITY + MEDIUM_PRIORITY + LOW_PRIORITY))
             #if not title_match and len(keywords) < 2:
                 #continue
