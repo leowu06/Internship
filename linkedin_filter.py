@@ -84,19 +84,37 @@ def _matches(keywords, text):
     return [k for k in keywords if _has(k, text)]
 
 
+def get_with_retry(url, params=None, attempts=3, base_wait=20):
+    """GET that backs off when LinkedIn rate-limits (429) or has a hiccup (5xx).
+    Returns the response, or None if every attempt failed."""
+    for attempt in range(1, attempts + 1):
+        try:
+            res = requests.get(url, params=params, headers=HEADERS, timeout=15)
+        except Exception as e:
+            print(f"  request error ({e}), attempt {attempt}/{attempts}")
+            res = None
+        if res is not None and res.status_code == 200:
+            return res
+        if res is not None and res.status_code not in (429, 500, 502, 503, 504, 999):
+            print(f"  HTTP {res.status_code}, not retrying")
+            return None
+        if attempt < attempts:
+            retry_after = res.headers.get("Retry-After") if res is not None else None
+            wait = int(retry_after) if retry_after and retry_after.isdigit() else base_wait * attempt
+            print(f"  HTTP {res.status_code if res is not None else 'error'}, waiting {wait}s (attempt {attempt}/{attempts})")
+            time.sleep(wait)
+    return None
+
+
 def get_full_description(job_id):
-    url = f"https://www.linkedin.com/jobs-guest/api/v1/jobs/{job_id}"
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-    try:
-        res = requests.get(url, headers=headers, timeout=8)
-        if res.status_code == 200:
-            soup = BeautifulSoup(res.text, "html.parser")
-            desc_tag = soup.find("div", class_="description__text") or soup.find("section", class_="show-more-less-html")
-            if desc_tag:
-                return desc_tag.get_text(" ", strip=True).lower()
-    except Exception:
-        pass
-    return ""
+    """Returns the lower-cased description, or None if LinkedIn didn't serve it
+    (so the caller can retry this job on a later run instead of scoring it blind)."""
+    res = get_with_retry(f"https://www.linkedin.com/jobs-guest/api/v1/jobs/{job_id}", attempts=2, base_wait=10)
+    if res is None:
+        return None
+    soup = BeautifulSoup(res.text, "html.parser")
+    desc_tag = soup.find("div", class_="description__text") or soup.find("section", class_="show-more-less-html")
+    return desc_tag.get_text(" ", strip=True).lower() if desc_tag else ""
 
 
 def score_job_logic(title, company, full_desc):
@@ -202,13 +220,12 @@ def pull_query(keywords, max_pages):
     for page in range(max_pages):
         start = page * 25
         try:
-            res = requests.get(
+            res = get_with_retry(
                 "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search",
                 params={"keywords": keywords, "location": LOCATION, "f_TPR": TIME_WINDOW, "start": start},
-                headers=HEADERS, timeout=15,
             )
-            if res.status_code != 200:
-                print(f"[{keywords}] non-200 at start={start}: {res.status_code}")
+            if res is None:
+                print(f"[{keywords}] gave up at start={start}")
                 break
             cards = BeautifulSoup(res.text, "html.parser").find_all("li")
             if not cards:
@@ -226,7 +243,7 @@ def pull_query(keywords, max_pages):
         except Exception as e:
             print(f"[{keywords}] exception at start={start}: {e}")
             break
-        time.sleep(2)
+        time.sleep(4)   # pause between pages
     return jobs
 
 
@@ -240,6 +257,7 @@ def pull_all_listings():
                 merged[job["id"]] = job
                 new += 1
         print(f"Query '{keywords}': {len(found)} listings, {new} not seen in earlier queries")
+        time.sleep(10)   # pause between searches — LinkedIn throttles bursts from GitHub's servers
     print(f"Total unique listings (last 24h): {len(merged)}")
     return list(merged.values())
 
@@ -297,12 +315,16 @@ def run_job_pipeline():
         record = {"title": job["title"], "company": job["company"], "link": job["link"],
                   "first_seen": now.isoformat(), "judgment": "REJECT", "score": 0,
                   "keywords": [], "alerted": False, "in_digest": False}
-        seen[job["id"]] = record   # mark seen even if rejected, so it is never re-fetched
-
         if not title_could_match(job):
+            seen[job["id"]] = record   # clearly irrelevant title: remember it, never fetch it
             continue
         full_desc = get_full_description(job["id"])
-        time.sleep(0.5)
+        time.sleep(1.5)
+        if full_desc is None:
+            # LinkedIn blocked the description — don't mark as seen, try again next run
+            print(f"  description blocked for '{job['title']}' — will retry next run")
+            continue
+        seen[job["id"]] = record   # scored with its description: never re-fetch
         judgment, score, keywords = score_job_logic(job["title"], job["company"], full_desc)
         record.update(judgment=judgment, score=score, keywords=keywords)
 
