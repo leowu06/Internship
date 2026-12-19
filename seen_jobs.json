@@ -1,5 +1,27 @@
 {
  "jobs": {
+  "4040445631": {
+   "alerted": false,
+   "company": "Picnic Technologies",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/intern-business-analyst-at-picnic-technologies-4040445631",
+   "score": 0,
+   "title": "Intern - Business Analyst"
+  },
+  "4198016153": {
+   "alerted": false,
+   "company": "Picnic Technologies",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/working-student-business-analyst-commercial-at-picnic-technologies-4198016153",
+   "score": 0,
+   "title": "Working Student - Business Analyst Commercial"
+  },
   "4372561186": {
    "alerted": false,
    "company": "Jumbo Supermarkten",
@@ -76,6 +98,17 @@
    "link": "https://nl.linkedin.com/jobs/view/stageplek-campus-recruitment-at-gemeente-haarlem-4430554349",
    "score": 0,
    "title": "Stageplek: Campus Recruitment"
+  },
+  "4431082572": {
+   "alerted": false,
+   "company": "JBT Marel",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/internship-indirect-procurement-hr-professional-services-at-jbt-marel-4431082572",
+   "score": 0,
+   "title": "Internship - Indirect Procurement - HR & Professional Services"
   },
   "4432659520": {
    "alerted": false,
@@ -286,6 +319,17 @@
    "score": 0,
    "title": "Stage Retail Marketing"
   },
+  "4469486444": {
+   "alerted": false,
+   "company": "Action",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stagiair-e-marketing-crm-e-mail-marketing-automation-at-action-4469486444",
+   "score": 0,
+   "title": "Stagiair(e) Marketing CRM / E-mail / Marketing Automation"
+  },
   "4469493299": {
    "alerted": false,
    "company": "Info Support",
@@ -451,6 +495,17 @@
    "score": 0,
    "title": "Werkstudent - Marketing & Sales B2B Software – min 16u/w"
   },
+  "4479135347": {
+   "alerted": false,
+   "company": "Kraft Heinz",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/procurement-intern-at-kraft-heinz-4479135347",
+   "score": 0,
+   "title": "Procurement Intern"
+  },
   "4479296394": {
    "alerted": false,
    "company": "BauWatch Group",
@@ -461,6 +516,17 @@
    "link": "https://nl.linkedin.com/jobs/view/stagiair-it-service-desk-at-bauwatch-group-4479296394",
    "score": 0,
    "title": "Stagiair IT Service Desk"
+  },
+  "4479828273": {
+   "alerted": false,
+   "company": "Just Brands - Fashion & Retail",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stagiair-b2c-marketing-at-just-brands-fashion-retail-4479828273",
+   "score": 0,
+   "title": "Stagiair B2C Marketing"
   },
   "4482206149": {
    "alerted": false,
@@ -616,6 +682,17 @@
    "score": 0,
    "title": "JD Young Business Development Internship"
   },
+  "4485822349": {
+   "alerted": false,
+   "company": "MediaMarkt Benelux",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/internship-it-service-specialist-at-mediamarkt-benelux-4485822349",
+   "score": 0,
+   "title": "Internship IT Service Specialist"
+  },
   "4486356953": {
    "alerted": false,
    "company": "Alpina Group",
@@ -638,6 +715,17 @@
    "score": 0,
    "title": "Trainee Consultant Microsoft CE & AI (maart 2027 Program)"
   },
+  "4486391661": {
+   "alerted": false,
+   "company": "EF",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/sales-intern-at-ef-4486391661",
+   "score": 0,
+   "title": "Sales Intern"
+  },
   "4486592184": {
    "alerted": false,
    "company": "Hunter Douglas Europe",
@@ -648,6 +736,17 @@
    "link": "https://nl.linkedin.com/jobs/view/supply-chain-quality-intern-february-2027-at-hunter-douglas-europe-4486592184",
    "score": 0,
    "title": "Supply Chain Quality Intern - February 2027"
+  },
+  "4486922377": {
+   "alerted": false,
+   "company": "Citi",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/banking-commercial-banking-summer-analyst-amsterdam-the-netherlands-2027-at-citi-4486922377",
+   "score": 0,
+   "title": "Banking, Commercial Banking, Summer Analyst, Amsterdam - The Netherlands 2027"
   },
   "4487012887": {
    "alerted": false,
@@ -715,6 +814,28 @@
    "score": 0,
    "title": "Customer Supply Chain & Analytics Intern"
   },
+  "4487751931": {
+   "alerted": false,
+   "company": "PIA Group Nederland",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stagiair-marketing-creatie-at-pia-group-nederland-4487751931",
+   "score": 0,
+   "title": "Stagiair Marketing & Creatie"
+  },
+  "4488405815": {
+   "alerted": false,
+   "company": "The Social Hub (B Corp™)",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/marketing-activations-intern-at-the-social-hub-b-corp%E2%84%A2-4488405815",
+   "score": 0,
+   "title": "Marketing & Activations Intern"
+  },
   "4488849689": {
    "alerted": false,
    "company": "Nestlé",
@@ -769,6 +890,17 @@
    "link": "https://nl.linkedin.com/jobs/view/young-professional-track-cloud-nl-at-capgemini-4492189491",
    "score": 0,
    "title": "Young Professional Track Cloud - NL"
+  },
+  "4493079971": {
+   "alerted": false,
+   "company": "Thermo Fisher Scientific",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/intern-computational-data-scientist-for-transmission-electron-microscopy-materials-science-at-thermo-fisher-scientific-4493079971",
+   "score": 0,
+   "title": "Intern, Computational / Data Scientist for Transmission Electron Microscopy (Materials Science)"
   },
   "4493433803": {
    "alerted": false,
@@ -891,6 +1023,17 @@
    "score": 0,
    "title": "Intern Trade Marketing OnTrade"
   },
+  "4495832345": {
+   "alerted": false,
+   "company": "Schaeffler",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/hr-working-student-at-schaeffler-4495832345",
+   "score": 0,
+   "title": "HR Working Student"
+  },
   "4496633653": {
    "alerted": false,
    "company": "Costes",
@@ -901,6 +1044,17 @@
    "link": "https://nl.linkedin.com/jobs/view/stagiair-e-brand-social-media-marketing-at-costes-4496633653",
    "score": 0,
    "title": "Stagiair(e) Brand & Social Media Marketing"
+  },
+  "4497434617": {
+   "alerted": false,
+   "company": "Mennens",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stagiair-marketing-at-mennens-4497434617",
+   "score": 0,
+   "title": "Stagiair marketing"
   },
   "4498971247": {
    "alerted": false,
@@ -1738,6 +1892,28 @@
    "score": 0,
    "title": "Global PR & Influencer Marketing Intern"
   },
+  "4502585546": {
+   "alerted": false,
+   "company": "Petite Amélie",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/internship-dach-social-media-marketing-at-international-baby-and-kids-brand-jan-feb-27-at-petite-am%C3%A9lie-4502585546",
+   "score": 0,
+   "title": "Internship DACH - Social Media & Marketing at International Baby- and Kids Brand (Jan / Feb 27)"
+  },
+  "4502595213": {
+   "alerted": false,
+   "company": "Petite Amélie",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stage-e-com-influencer-marketing-nl-be-bij-een-internationaal-baby-en-kindermerk-jan-feb-27-at-petite-am%C3%A9lie-4502595213",
+   "score": 0,
+   "title": "Stage E-com & Influencer Marketing (NL/BE), bij een internationaal baby- en kindermerk (jan/feb 27)"
+  },
   "4502631861": {
    "alerted": false,
    "company": "BAS",
@@ -1935,6 +2111,17 @@
    "link": "https://nl.linkedin.com/jobs/view/sales-operations-intern-at-omoda-jaecoo-nederland-4502942143",
    "score": 0,
    "title": "Sales Operations Intern"
+  },
+  "4502955087": {
+   "alerted": false,
+   "company": "Advantech Europe",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/recruitment-internship-at-advantech-europe-4502955087",
+   "score": 0,
+   "title": "Recruitment Internship"
   },
   "4502973863": {
    "alerted": false,
@@ -2233,6 +2420,28 @@
    "score": 0,
    "title": "Mbo Meewerkstagiair IT Infrastructuur & Workload Automation"
   },
+  "4503310356": {
+   "alerted": false,
+   "company": "Silverflow",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/marketing-intern-at-silverflow-4503310356",
+   "score": 0,
+   "title": "Marketing Intern"
+  },
+  "4503344314": {
+   "alerted": false,
+   "company": "Coolblue",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stage-hr-vriendendienst-at-coolblue-4503344314",
+   "score": 0,
+   "title": "Stage HR Vriendendienst"
+  },
   "4503445933": {
    "alerted": false,
    "company": "Workspace 365",
@@ -2530,6 +2739,28 @@
    "score": 0,
    "title": "Marketing intern"
   },
+  "4504125199": {
+   "alerted": false,
+   "company": "a.s.r.",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stagiair-data-science-at-a-s-r-4504125199",
+   "score": 0,
+   "title": "Stagiair Data Science"
+  },
+  "4504128966": {
+   "alerted": false,
+   "company": "Trengo",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/jr-marketing-development-representative-mdr-dutch-speaking-at-trengo-4504128966",
+   "score": 0,
+   "title": "Jr. Marketing Development Representative (MDR) - Dutch Speaking"
+  },
   "4504133035": {
    "alerted": false,
    "company": "Rabobank",
@@ -2540,7 +2771,29 @@
    "link": "https://nl.linkedin.com/jobs/view/internship-software-engineering-payments-cards-at-rabobank-4504133035",
    "score": 0,
    "title": "Internship Software Engineering Payments Cards"
+  },
+  "4504152587": {
+   "alerted": false,
+   "company": "Calder Academie",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/hr-adviseur-24-32-uur-doorn-at-calder-academie-4504152587",
+   "score": 0,
+   "title": "HR-adviseur, 24-32 uur - Doorn"
+  },
+  "4504160156": {
+   "alerted": false,
+   "company": "Calder Academie",
+   "first_seen": "2026-12-19T13:05:28.679425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/hr-adviseur-24-32-uur-doorn-at-calder-academie-4504160156",
+   "score": 0,
+   "title": "HR-adviseur, 24-32 uur - Doorn"
   }
  },
- "last_digest_date": "2026-12-18"
+ "last_digest_date": "2026-12-19"
 }
