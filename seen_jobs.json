@@ -1540,6 +1540,17 @@
    "score": 0,
    "title": "Marketing Intern"
   },
+  "4500177208": {
+   "alerted": false,
+   "company": "GlobalFoundries",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/intern-ai-runtime-software-at-globalfoundries-4500177208",
+   "score": 0,
+   "title": "Intern - AI Runtime Software"
+  },
   "4500414907": {
    "alerted": false,
    "company": "Dyness Europe",
@@ -2563,6 +2574,17 @@
    "score": 0,
    "title": "Sales Intern"
   },
+  "4502917083": {
+   "alerted": false,
+   "company": "AS Watson Benelux",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stage-hrm-supply-chain-kruidvat-at-as-watson-benelux-4502917083",
+   "score": 0,
+   "title": "Stage HRM Supply Chain - Kruidvat"
+  },
   "4502942143": {
    "alerted": false,
    "company": "Omoda & Jaecoo Nederland",
@@ -2804,6 +2826,39 @@
    "link": "https://nl.linkedin.com/jobs/view/internship-ofi-cocoa-branding-and-marketing-at-ofi-4503105594",
    "score": 0,
    "title": "Internship ofi Cocoa - Branding and Marketing"
+  },
+  "4503118167": {
+   "alerted": false,
+   "company": "Deloitte",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stage-it-audit-assurance-at-deloitte-4503118167",
+   "score": 0,
+   "title": "Stage IT Audit & Assurance"
+  },
+  "4503128958": {
+   "alerted": false,
+   "company": "Adapta",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stage-it-service-at-adapta-4503128958",
+   "score": 0,
+   "title": "Stage IT & Service"
+  },
+  "4503136044": {
+   "alerted": false,
+   "company": "Van Gooi",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stagiair-hr-recruitment-at-van-gooi-4503136044",
+   "score": 0,
+   "title": "Stagiair HR & Recruitment"
   },
   "4503200901": {
    "alerted": false,
@@ -3079,6 +3134,17 @@
    "link": "https://nl.linkedin.com/jobs/view/workplace-it-facilities-intern-at-eventim-benelux-4503497530",
    "score": 0,
    "title": "Workplace IT & Facilities Intern"
+  },
+  "4503644304": {
+   "alerted": false,
+   "company": "Docentenmarktplaats.nl",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/marketing-en-communicatiestagiair-e-amsterdam-zwolle-parttime-at-docentenmarktplaats-nl-4503644304",
+   "score": 0,
+   "title": "Marketing- en communicatiestagiair(e) | Amsterdam/Zwolle | Parttime"
   },
   "4503667818": {
    "alerted": false,
@@ -3399,6 +3465,28 @@
    "score": 0,
    "title": "AI & Automation Intern"
   },
+  "4504049324": {
+   "alerted": false,
+   "company": "PwC Nederland",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/meewerkstage-cyber-data-tech-risk-and-resilience-at-pwc-nederland-4504049324",
+   "score": 0,
+   "title": "Meewerkstage Cyber, Data & Tech Risk and Resilience"
+  },
+  "4504098220": {
+   "alerted": false,
+   "company": "Movir",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/meewerkstage-marketing-automation-at-movir-4504098220",
+   "score": 0,
+   "title": "Meewerkstage Marketing Automation"
+  },
   "4504125199": {
    "alerted": false,
    "company": "a.s.r.",
@@ -3520,6 +3608,17 @@
    "score": 0,
    "title": "Marketing Operations Intern"
   },
+  "4504575753": {
+   "alerted": false,
+   "company": "De L'Europe Amsterdam",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/marketing-trainee-at-de-l-europe-amsterdam-4504575753",
+   "score": 0,
+   "title": "Marketing Trainee"
+  },
   "4504577516": {
    "alerted": false,
    "company": "Tritium Advies",
@@ -3618,6 +3717,61 @@
    "link": "https://nl.linkedin.com/jobs/view/stageopdracht-digitale-outputstraat-ai-en-vibe-coding-at-vrieling-adviesgroep-4504805943",
    "score": 0,
    "title": "Stageopdracht Digitale Outputstraat - AI en Vibe Coding"
+  },
+  "4504810364": {
+   "alerted": false,
+   "company": "OEG",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/hr-development-intern-at-oeg-4504810364",
+   "score": 0,
+   "title": "HR Development Intern"
+  },
+  "4504813674": {
+   "alerted": false,
+   "company": "Carbon Equity",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/werkstudent-sales-32-uur-at-carbon-equity-4504813674",
+   "score": 0,
+   "title": "Werkstudent Sales (32 uur)"
+  },
+  "4504834658": {
+   "alerted": false,
+   "company": "EVA-Alert",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/e-commerce-growth-intern-at-eva-alert-4504834658",
+   "score": 0,
+   "title": "E-commerce & Growth Intern"
+  },
+  "4504836307": {
+   "alerted": false,
+   "company": "FrieslandCampina",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/intern-procurement-direct-materials-specialties-team-all-genders-at-frieslandcampina-4504836307",
+   "score": 0,
+   "title": "Intern Procurement Direct Materials Specialties Team (all genders)"
+  },
+  "4504837980": {
+   "alerted": false,
+   "company": "Worldline",
+   "first_seen": "2026-12-22T01:17:30.038425+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/hr-intern-at-worldline-4504837980",
+   "score": 0,
+   "title": "HR Intern"
   }
  },
  "last_digest_date": "2026-12-21"
