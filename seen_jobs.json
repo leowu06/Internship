@@ -319,6 +319,17 @@
    "score": 0,
    "title": "Ausbildung zum Augenoptiker (w/m/d) für 2027"
   },
+  "4440031213": {
+   "alerted": false,
+   "company": "DRW",
+   "first_seen": "2027-01-02T14:22:33.700844+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/software-developer-intern-at-drw-4440031213",
+   "score": 0,
+   "title": "Software Developer Intern"
+  },
   "4440812082": {
    "alerted": false,
    "company": "Versuni",
@@ -946,6 +957,17 @@
    "score": 0,
    "title": "Staff Software Engineer, Privacy Engineering"
   },
+  "4476753361": {
+   "alerted": false,
+   "company": "Albert Heijn",
+   "first_seen": "2027-01-02T14:22:33.700844+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/stage-sales-marketing-non-endemic-ah-retail-media-services-at-albert-heijn-4476753361",
+   "score": 0,
+   "title": "Stage Sales & Marketing Non Endemic AH Retail Media Services"
+  },
   "4476816552": {
    "alerted": false,
    "company": "Kraft Heinz",
@@ -1254,6 +1276,17 @@
    "score": 0,
    "title": "HR-stagiair"
   },
+  "4483072265": {
+   "alerted": false,
+   "company": "Stellantis",
+   "first_seen": "2027-01-02T14:22:33.700844+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/supply-chain-intern-at-stellantis-4483072265",
+   "score": 0,
+   "title": "Supply Chain Intern"
+  },
   "4483216514": {
    "alerted": false,
    "company": "UNIQLO",
@@ -1275,6 +1308,17 @@
    "link": "https://nl.linkedin.com/jobs/view/stage-social-media-marketing-kruidvat-at-as-watson-benelux-4483281391",
    "score": 0,
    "title": "Stage Social Media Marketing Kruidvat"
+  },
+  "4483455189": {
+   "alerted": false,
+   "company": "PepsiCo",
+   "first_seen": "2027-01-02T14:22:33.700844+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/first-gen-digital-marketing-intern-at-pepsico-4483455189",
+   "score": 0,
+   "title": "First Gen: Digital Marketing Intern"
   },
   "4483466371": {
    "alerted": false,
@@ -1374,6 +1418,17 @@
    "link": "https://nl.linkedin.com/jobs/view/it-service-desk-intern-at-the-social-hub-b-corp%E2%84%A2-4484238033",
    "score": 0,
    "title": "IT Service Desk Intern"
+  },
+  "4484545295": {
+   "alerted": false,
+   "company": "Mars",
+   "first_seen": "2027-01-02T14:22:33.700844+00:00",
+   "in_digest": false,
+   "judgment": "REJECT",
+   "keywords": [],
+   "link": "https://nl.linkedin.com/jobs/view/internship-global-sales-at-mars-4484545295",
+   "score": 0,
+   "title": "Internship Global Sales"
   },
   "4484878018": {
    "alerted": false,
@@ -7283,5 +7338,5 @@
    "title": "Business Development, Marketing & Communications Internship"
   }
  },
- "last_digest_date": "2027-01-01"
+ "last_digest_date": "2027-01-02"
 }
